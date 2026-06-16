@@ -203,20 +203,26 @@ pip install yfinance pandas numpy scipy plotly ipywidgets
 ### 2. Open the notebook
 
 ```bash
-jupyter notebook options_pricer.ipynb
+jupyter notebook fin_project.ipynb
 ```
 
 Or open in VS Code with the Jupyter extension.
 
 ### 3. Change the ticker (optional)
 
-In **Cell 3**, set:
+In **Cell 3**, adjust any of the config constants:
 
 ```python
-TICKER = "AAPL"   # any Yahoo Finance ticker
+TICKER         = "AAPL"    # any Yahoo Finance ticker
+HIST_PERIOD    = "1y"      # history window for vol calculation
+VOL_WINDOW     = 30        # rolling window in trading days
+DIVIDEND_YIELD = 0.005     # continuous dividend yield
+RISK_FREE_RATE = 0.043     # risk-free rate (e.g. US 3-month T-bill)
 ```
 
 NSE stocks: append `.NS` → `RELIANCE.NS`, `TCS.NS`, `INFY.NS`, `HDFCBANK.NS`
+
+> **Note:** `ipywidgets` (needed for Phase 5) is not in the notebook's Cell 1 install command. Run `pip install ipywidgets` separately if the dashboard errors.
 
 ### 4. Run all cells top to bottom
 
@@ -227,7 +233,7 @@ Each phase builds on the previous one. Run in order.
 ## Project structure
 
 ```
-options_pricer.ipynb   ← single notebook, 5 phases, 28 cells
+fin_project.ipynb   ← single notebook, 5 phases, 28 cells
 ```
 
 ### Key functions
